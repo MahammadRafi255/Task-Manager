@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 function TaskForm({
   onAddTask,
@@ -14,7 +15,7 @@ function TaskForm({
     e.preventDefault();
 
     if (!title.trim()) {
-      alert("Title Required");
+      toast.warn("Task title is required");
       return;
     }
 

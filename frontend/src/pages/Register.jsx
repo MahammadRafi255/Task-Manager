@@ -65,6 +65,7 @@ function Register() {
           type="text"
           name="username"
           placeholder="Username"
+          value={formData.username}
           onChange={handleChange}
         />
 
@@ -72,6 +73,7 @@ function Register() {
           type="email"
           name="email"
           placeholder="Email"
+          value={formData.email}
           onChange={handleChange}
         />
 
@@ -79,6 +81,7 @@ function Register() {
           type="password"
           name="password"
           placeholder="Password"
+          value={formData.password}
           onChange={handleChange}
         />
 
@@ -86,6 +89,7 @@ function Register() {
           type="password"
           name="confirmPassword"
           placeholder="Confirm Password"
+          value={formData.confirmPassword}
           onChange={handleChange}
         />
 
