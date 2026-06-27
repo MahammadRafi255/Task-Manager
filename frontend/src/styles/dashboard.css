@@ -433,6 +433,19 @@
   background: var(--accent-hover);
 }
 
+.btn-danger {
+  padding: 12px 20px;
+  border-radius: var(--border-radius-sm);
+  background: var(--danger);
+  color: white;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
 /* Navbar Styles */
 .navbar {
   display: flex;

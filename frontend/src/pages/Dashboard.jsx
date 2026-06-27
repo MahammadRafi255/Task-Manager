@@ -24,6 +24,7 @@ function Dashboard() {
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [editingTask, setEditingTask] = useState(null);
+  const [deletingTaskId, setDeletingTaskId] = useState(null);
 
   useEffect(() => {
     fetchTasks();
@@ -53,13 +54,16 @@ function Dashboard() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this task?")) {
-      return;
-    }
+  const handleDelete = (id) => {
+    setDeletingTaskId(id);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deletingTaskId) return;
     try {
-      await deleteTask(id);
+      await deleteTask(deletingTaskId);
       toast.success("Task deleted successfully!");
+      setDeletingTaskId(null);
       fetchTasks();
     } catch (error) {
       console.error(error);
@@ -213,6 +217,31 @@ function Dashboard() {
           )}
         </section>
       </main>
+
+      {/* Delete Confirmation Modal */}
+      {deletingTaskId && (
+        <div className="modal-overlay" onClick={() => setDeletingTaskId(null)}>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Confirm Deletion</h2>
+              <button className="close-modal" onClick={() => setDeletingTaskId(null)}>&times;</button>
+            </div>
+            <div className="modal-form" style={{ padding: '24px', gap: '16px' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.5' }}>
+                Are you sure you want to delete this task? This action cannot be undone.
+              </p>
+              <div className="modal-actions" style={{ marginTop: '10px' }}>
+                <button type="button" className="btn-secondary" onClick={() => setDeletingTaskId(null)}>
+                  Cancel
+                </button>
+                <button type="button" className="btn-danger" onClick={handleConfirmDelete}>
+                  Delete Task
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Edit Modal */}
       {editingTask && (
